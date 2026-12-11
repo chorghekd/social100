@@ -32,6 +32,7 @@
     const navItems = [
       { href: "index.html", key: "nav.home" },
       { href: "about.html", key: "nav.about" },
+      { href: "process.html", key: "nav.process" },
       { href: "scholarships.html", key: "nav.scholarships" },
       { href: "testimonials.html", key: "nav.testimonials" },
       { href: "gallery.html", key: "nav.gallery" },
@@ -168,6 +169,7 @@
                 <ul class="footer-links">
                   <li><a href="index.html" data-i18n="nav.home"></a></li>
                   <li><a href="about.html" data-i18n="nav.about"></a></li>
+                  <li><a href="process.html" data-i18n="nav.process"></a></li>
                   <li><a href="scholarships.html" data-i18n="nav.scholarships"></a></li>
                   <li><a href="testimonials.html" data-i18n="nav.testimonials"></a></li>
                   <li><a href="gallery.html" data-i18n="nav.gallery"></a></li>
