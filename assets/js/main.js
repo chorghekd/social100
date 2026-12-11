@@ -39,9 +39,13 @@
       { href: "contact.html", key: "nav.contact" }
     ];
 
+    const mainEl = document.querySelector("main");
+    if (mainEl && !mainEl.id) mainEl.id = "main-content";
+
     const annSlot = document.getElementById("site-announcement");
     if (annSlot) {
       annSlot.innerHTML = `
+        <a class="skip-link" href="#main-content" data-i18n="skip.toContent"></a>
         <div class="announcement-bar">
           <div class="container announcement-bar__inner">
             <div class="announcement-bar__links">
@@ -431,6 +435,13 @@
           ? "status-badge--action"
           : "status-badge--pending";
 
+      const badgeLabel =
+        docStatus.includes("verif")
+          ? t("tracker.statusVerified")
+          : docStatus.includes("action")
+          ? t("tracker.statusAction")
+          : t("tracker.statusPending");
+
       const noteText =
         currentLang === "mr" ? rec.note_mr || rec.note || "" : rec.note_en || rec.note || "";
 
@@ -454,10 +465,10 @@
             <strong>${rec.applicationId}</strong> • ${rec.applicant || ""}
             ${rec.course ? `<div style="font-size:0.84rem;color:var(--text-muted);">${rec.course}</div>` : ""}
           </div>
-          <span class="status-badge ${badgeClass}">${rec.docStatus || "Pending"}</span>
+          <span class="status-badge ${badgeClass}">${badgeLabel}</span>
         </div>
         <ol class="stepper">${stepsHtml}</ol>
-        ${noteText ? `<p style="margin:0;font-size:0.9rem;"><strong>Note:</strong> ${noteText}</p>` : ""}
+        ${noteText ? `<p style="margin:0;font-size:0.9rem;"><strong>${t("tracker.noteLabel")}</strong> ${noteText}</p>` : ""}
       `;
     }
 
@@ -600,16 +611,16 @@
         const type = form.getAttribute("data-demo-form");
         const msgs = {
           member: {
-            mr: "धन्यवाद! तुमचा सभासद नोंदणी अर्ज नोंदवला गेला आहे. अंतिम पडताळणीसाठी संस्थेचे प्रतिनिधी तुमच्याशी संपर्क साधतील (अथवा थेट +91 9762901033 वर संपर्क करा).",
-            en: "Thank you! Your membership application details have been recorded. Our team will reach out shortly (or call +91 9762901033)."
+            mr: "प्रिव्ह्यू मोड (Preview Mode): ही प्रिव्ह्यू साईट असल्याने डेटा सेव्ह झाला नाही. प्रत्यक्ष सभासद नोंदणीसाठी +91 9762901033 किंवा socialhundredfoundation@gmail.com वर संपर्क साधा.",
+            en: "Preview Mode: Form submission is disabled on this preview. To register as a member, please contact +91 9762901033 or socialhundredfoundation@gmail.com."
           },
           contact: {
-            mr: "तुमचा संदेश यशस्वीरित्या प्राप्त झाला आहे! आम्ही लवकरच socialhundredfoundation@gmail.com वरून उत्तर देऊ.",
-            en: "Your message has been received! Our Pune team will respond via socialhundredfoundation@gmail.com."
+            mr: "प्रिव्ह्यू मोड (Preview Mode): थेट संवादासाठी कृपया socialhundredfoundation@gmail.com किंवा +91 9762901033 वर संपर्क साधा.",
+            en: "Preview Mode: Form submission is disabled on this preview. Please email socialhundredfoundation@gmail.com or call +91 9762901033 directly."
           },
           donate: {
-            mr: "तुमच्या सहकार्याबद्दल मनःपूर्वक आभार! अधिकृत बँक/UPI तपशील व पावतीसाठी आमचे विश्वस्त लवकरच तुमच्याशी संपर्क साधतील.",
-            en: "Thank you for your generous pledge! Our coordinators will share official bank/UPI details and issue your receipt."
+            mr: "प्रिव्ह्यू मोड (Preview Mode): आर्थिक सहकार्यासाठी कृपया +91 9762901033 किंवा socialhundredfoundation@gmail.com वर संपर्क साधून अधिकृत बँक तपशील मिळवा.",
+            en: "Preview Mode: Form submission is disabled on this preview. Please call +91 9762901033 or email socialhundredfoundation@gmail.com for official bank details."
           }
         };
         const chosen = msgs[type] || msgs.contact;
