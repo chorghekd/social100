@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>संपर्क | Social 100 Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page-title="nav.contact">
+  <div id="site-announcement"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="nav.home"></a> <span>/</span> <span data-i18n="nav.contact"></span>
+        </div>
+        <h1 data-i18n="con.heroTitle"></h1>
+        <p data-i18n="con.heroSub"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" style="margin-bottom:2.75rem;">
+          <div class="card">
+            <div class="card__body">
+              <h3 class="card__title" data-i18n="con.addrTitle"></h3>
+              <p class="card__text" data-i18n="footer.address"></p>
+              <a class="card__link" href="https://maps.google.com/?q=Ambegaon+BK+Pune+411046" target="_blank" rel="noopener">Google Maps →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__body">
+              <h3 class="card__title" data-i18n="con.phoneTitle"></h3>
+              <div style="display:flex;flex-direction:column;gap:0.35rem;font-weight:600;">
+                <a href="tel:+919762901033">+91 9762901033</a>
+                <a href="tel:+919923469319">+91 9923469319</a>
+                <a href="tel:+918796155915">+91 8796155915</a>
+                <a href="tel:+919970785223">+91 9970785223</a>
+                <a href="tel:+918600340342">+91 8600340342</a>
+                <a href="tel:+917588291372">+91 7588291372</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__body">
+              <h3 class="card__title" data-i18n="con.emailTitle"></h3>
+              <p><a href="mailto:socialhundredfoundation@gmail.com" style="font-weight:600;color:var(--saffron-600);">socialhundredfoundation@gmail.com</a></p>
+              <div style="display:flex;gap:0.75rem;margin-top:auto;">
+                <a class="btn btn--outline btn--sm" href="https://www.facebook.com/people/Social-100-Foundation/100071432566855/?mibextid=ZbWKwL" target="_blank" rel="noopener">Facebook</a>
+                <a class="btn btn--outline btn--sm" href="https://www.instagram.com/social100foundation/" target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2 style="font-size:1.6rem;" data-i18n="con.formTitle"></h2>
+          <p style="color:var(--text-muted);margin-bottom:1.5rem;" data-i18n="con.formSub"></p>
+
+          <form data-demo-form="contact">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="c-name" data-i18n="mem.fName"></label>
+                <input class="form-control" id="c-name" name="name" type="text" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-email" data-i18n="mem.fEmail"></label>
+                <input class="form-control" id="c-email" name="email" type="email" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-phone" data-i18n="mem.fPhone"></label>
+                <input class="form-control" id="c-phone" name="phone_number" type="tel" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-subject" data-i18n="con.fSubject"></label>
+                <input class="form-control" id="c-subject" name="subjects" type="text" required>
+              </div>
+              <div class="form-group form-group--full">
+                <label class="form-label" for="c-msg" data-i18n="con.fMsg"></label>
+                <textarea class="form-control" id="c-msg" name="message" required></textarea>
+              </div>
+              <div class="form-group form-group--full">
+                <button type="submit" class="btn btn--primary" data-i18n="con.fSubmit"></button>
+              </div>
+            </div>
+            <div class="form-feedback" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

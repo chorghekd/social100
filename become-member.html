@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>सभासद व्हा | Social 100 Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page-title="nav.member">
+  <div id="site-announcement"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="nav.home"></a> <span>/</span> <span data-i18n="nav.member"></span>
+        </div>
+        <h1 data-i18n="mem.heroTitle"></h1>
+        <p data-i18n="mem.heroSub"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="notice-banner notice-banner--indigo" style="margin-bottom:2rem;">
+          <h2 style="font-size:1.35rem;" data-i18n="mem.codeTitle"></h2>
+          <ol style="margin-bottom:0;">
+            <li data-i18n="mem.code1"></li>
+            <li data-i18n="mem.code2"></li>
+          </ol>
+        </div>
+
+        <h2 class="section-title" style="font-size:1.65rem;" data-i18n="mem.waTitle"></h2>
+        <div class="grid-2" style="margin-bottom:3rem;">
+          <div class="card">
+            <div class="card__body">
+              <h3 class="card__title" style="color:var(--success-text);" data-i18n="mem.waDoTitle"></h3>
+              <ul data-i18n-list="mem.waDoList" style="margin-bottom:0;"></ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__body">
+              <h3 class="card__title" style="color:var(--danger-text);" data-i18n="mem.waDontTitle"></h3>
+              <ul data-i18n-list="mem.waDontList" style="margin-bottom:0;"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" id="member-form-section">
+          <h2 style="font-size:1.6rem;" data-i18n="mem.formTitle"></h2>
+          <p style="color:var(--text-muted);margin-bottom:1.5rem;" data-i18n="mem.formSub"></p>
+
+          <form data-demo-form="member">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="m-name" data-i18n="mem.fName"></label>
+                <input class="form-control" id="m-name" name="name" type="text" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-email" data-i18n="mem.fEmail"></label>
+                <input class="form-control" id="m-email" name="email" type="email" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-phone" data-i18n="mem.fPhone"></label>
+                <input class="form-control" id="m-phone" name="phone_number" type="tel" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-dob" data-i18n="mem.fDob"></label>
+                <input class="form-control" id="m-dob" name="birthDate" type="date" required>
+              </div>
+              <div class="form-group form-group--full">
+                <label class="form-label" for="m-occ" data-i18n="mem.fOcc"></label>
+                <input class="form-control" id="m-occ" name="occupation" type="text" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-ref" data-i18n="mem.fRef"></label>
+                <input class="form-control" id="m-ref" name="reference" type="text" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="m-refname" data-i18n="mem.fRefName"></label>
+                <input class="form-control" id="m-refname" name="referenceName" type="text" required>
+              </div>
+              <div class="form-group form-group--full">
+                <label class="form-check">
+                  <input type="checkbox" name="gridCheck" required>
+                  <span data-i18n="mem.fAgree"></span>
+                </label>
+              </div>
+              <div class="form-group form-group--full">
+                <button type="submit" class="btn btn--primary" data-i18n="mem.fSubmit"></button>
+              </div>
+            </div>
+            <div class="form-feedback" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
