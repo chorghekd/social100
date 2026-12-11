@@ -180,6 +180,7 @@
                 <h4 data-i18n="footer.colPrograms"></h4>
                 <ul class="footer-links">
                   <li><a href="become-member.html" data-i18n="nav.member"></a></li>
+                  <li><a href="testimonials.html#member-feedback" data-i18n="testi.jumpMembers"></a></li>
                   <li><a href="donate.html" data-i18n="nav.donate"></a></li>
                   <li><a href="contact.html" data-i18n="nav.contact"></a></li>
                   <li><a href="${DATA.brochureUrl}" target="_blank" rel="noopener" data-i18n="homeAbout.btnBrochure"></a></li>

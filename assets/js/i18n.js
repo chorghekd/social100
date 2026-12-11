@@ -258,10 +258,22 @@ window.S100_I18N = {
     "tracker.notFound": "या Application ID व जन्मतारखेशी जुळणारा अर्ज आढळला नाही. कृपया तपशील तपासा.",
 
     // Testimonials Page
-    "testi.heroTitle": "विद्यार्थ्यांचे मनोगत",
-    "testi.heroSub": "सोशल १०० फौंडेशनच्या शिष्यवृत्तीमुळे उच्च व व्यावसायिक शिक्षण घेणाऱ्या विद्यार्थ्यांचे अनुभव.",
+    "testi.heroTitle": "विद्यार्थी व सभासदांचे मनोगत",
+    "testi.heroSub": "सोशल १०० फौंडेशनच्या शिष्यवृत्ती लाभार्थी विद्यार्थ्यांचे व समाजोपयोगी सभासदांचे अनुभव.",
+    "testi.jumpVideos": "व्हिडिओ मनोगत",
+    "testi.jumpStudents": "विद्यार्थ्यांचे मनोगत",
+    "testi.jumpMembers": "सभासदांचे मनोगत",
     "testi.videoTitle": "व्हिडिओ मनोगत",
     "testi.writtenTitle": "लाभार्थी विद्यार्थ्यांचे लिखित अनुभव",
+    "testi.memberEyebrow": "सभासदांचे मनोगत",
+    "testi.memberTitle": "सोशल १०० च्या सभासदांचे विचार व अनुभव",
+    "testi.memberSub": "संस्थेच्या कार्यात दरमहा योगदान देणाऱ्या सभासदांचे व शिक्षिकांचे मनोगत.",
+    "testi.m1Name": "शुभांगी भोसले",
+    "testi.m1Role": "अध्यक्षा: महाराष्ट्र राज्य प्राथमिक शिक्षक समिती, वेल्हे तालुका",
+    "testi.m1Note": "पुणे वैभव वृत्तपत्र लेख — “एक हात मदतीचा, सोशल १०० फाऊंडेशनचा!” (मोठे पाहण्यासाठी चित्रावर क्लिक करा)",
+    "testi.m2Name": "सौ. रूपाली वैभव म्हेत्रे",
+    "testi.m2Role": "सोशल १०० फौंडेशन सभासद",
+    "testi.m2Quote": "<p>नमस्कार... प्रथम सर्वांना तिसऱ्या वर्धापन दिनाच्या खूप खूप शुभेच्छा... “पाऊले चालती” हे दोन शब्द माणसांच्या जीवनाचे सार आहेत. असाच आपला सोशल १०० फौंडेशनचा प्रवास अविरत, निरंतर, कधीही न संपणारा असणार आहे.</p><p>मी श्री. योगेश सरपाले सर यांच्यामुळे या संस्थेशी जोडले गेले; त्याबद्दल त्यांचे धन्यवाद. आपण समाजाचे काही देणे लागतो ही भावना जोपासण्याची सुवर्णसंधी मला सोशल १०० फौंडेशनमार्फत मिळाली आहे.</p><p>ज्या मुलांना शिष्यवृत्ती मिळाली त्यांनी पाठवलेल्या प्रतिक्रिया आणि त्यांची गुणवत्ता पाहून कामाचे चीज झाल्याचे समाधान मिळते. श्री. संतोष चोरघे सर यांचे मार्गदर्शन आणि श्री. सुधीर खुटवड सरांचा प्रत्येक महिन्याचा पारदर्शक हिशेब अत्यंत कौतुकास्पद आहे.</p>",
 
     // Gallery Page
     "gal.heroTitle": "कार्यक्रम छायाचित्रे",
@@ -594,10 +606,22 @@ window.S100_I18N = {
     "tracker.notFound": "No matching application found for that Application ID and Date of Birth.",
 
     // Testimonials Page
-    "testi.heroTitle": "Student Testimonials",
-    "testi.heroSub": "Words of gratitude and progress from scholars supported by Social 100 Foundation.",
+    "testi.heroTitle": "Student & Member Testimonials",
+    "testi.heroSub": "Words of gratitude from scholars and reflections from dedicated Social 100 Foundation members.",
+    "testi.jumpVideos": "Video Stories",
+    "testi.jumpStudents": "Student Testimonials",
+    "testi.jumpMembers": "Member Testimonials",
     "testi.videoTitle": "Video Testimonials",
     "testi.writtenTitle": "Stories from Our Scholars",
+    "testi.memberEyebrow": "Member Reflections",
+    "testi.memberTitle": "Voices from Social 100 Members",
+    "testi.memberSub": "Perspectives from educators and contributing members supporting the movement.",
+    "testi.m1Name": "Shubhangi Bhosale",
+    "testi.m1Role": "President: Maharashtra State Primary Teachers Committee, Velhe Taluka",
+    "testi.m1Note": "Featured in Pune Vaibhav — “One Helping Hand from Social 100 Foundation!” (Click image to enlarge)",
+    "testi.m2Name": "Mrs. Rupali Vaibhav Mhetre",
+    "testi.m2Role": "Social 100 Foundation Member",
+    "testi.m2Quote": "<p>Warm wishes on our 3rd Anniversary! Just like the phrase 'ever-moving footsteps,' Social 100 Foundation's journey is continuous and enduring.</p><p>I was introduced to this movement by Shri Yogesh Sarpale Sir, and I am grateful for the opportunity to give back to society through Social 100 Foundation.</p><p>Reading feedback from scholarship recipients and watching them prove their merit is deeply fulfilling. Shri Santosh Chorghe Sir's constant guidance and Shri Sudhir Khutwad Sir's transparent monthly accounting are truly commendable.</p>",
 
     // Gallery Page
     "gal.heroTitle": "Photo Gallery",

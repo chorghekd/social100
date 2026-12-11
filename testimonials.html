@@ -21,10 +21,15 @@
         </div>
         <h1 data-i18n="testi.heroTitle"></h1>
         <p data-i18n="testi.heroSub"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.25rem;">
+          <a href="#video-stories" class="btn btn--outline-light btn--sm" data-i18n="testi.jumpVideos"></a>
+          <a href="#student-stories" class="btn btn--outline-light btn--sm" data-i18n="testi.jumpStudents"></a>
+          <a href="#member-feedback" class="btn btn--primary btn--sm" data-i18n="testi.jumpMembers"></a>
+        </div>
       </div>
     </section>
 
-    <section class="section section--warm">
+    <section class="section section--warm" id="video-stories">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow" data-i18n="homeTesti.eyebrow"></span>
@@ -45,12 +50,50 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="student-stories">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" data-i18n="testi.writtenTitle"></h2>
         </div>
         <div class="grid-3" id="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Member Testimonials (from memberFeedback.php) -->
+    <section class="section section--warm" id="member-feedback">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="testi.memberEyebrow"></span>
+          <h2 class="section-title" data-i18n="testi.memberTitle"></h2>
+          <p class="section-lead" data-i18n="testi.memberSub"></p>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <article class="testimonial-card">
+            <div class="testimonial-card__header">
+              <img class="testimonial-card__avatar" src="https://social100foundation.org/assets/img/client/user.png" alt="शुभांगी भोसले" loading="lazy">
+              <div>
+                <h3 class="testimonial-card__name" data-i18n="testi.m1Name"></h3>
+                <div class="testimonial-card__meta" data-i18n="testi.m1Role"></div>
+              </div>
+            </div>
+            <p class="testimonial-card__quote" style="margin-bottom:0.5rem;" data-i18n="testi.m1Note"></p>
+            <a href="https://social100foundation.org/assets/img/memberFeedback.jpeg" target="_blank" rel="noopener" class="framed-media" style="display:block;">
+              <img src="https://social100foundation.org/assets/img/memberFeedback.jpeg" alt="एक हात मदतीचा, सोशल १०० फाऊंडेशनचा — पुणे वैभव" loading="lazy">
+            </a>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-card__header">
+              <img class="testimonial-card__avatar" src="https://social100foundation.org/assets/img/client/user.png" alt="सौ. रूपाली वैभव म्हेत्रे" loading="lazy">
+              <div>
+                <h3 class="testimonial-card__name" data-i18n="testi.m2Name"></h3>
+                <div class="testimonial-card__meta" data-i18n="testi.m2Role"></div>
+              </div>
+            </div>
+            <div class="testimonial-card__quote" data-i18n-html="testi.m2Quote"></div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
