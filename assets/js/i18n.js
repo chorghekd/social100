@@ -323,7 +323,7 @@ window.S100_I18N = {
     "hero.trust2Val": "60% Need • 40% Merit",
     "hero.trust3Label": "Verification",
     "hero.trust3Val": "In-Person Interview & Home Visit",
-    "hero.floatNum": "₹ 18,00,000+",
+    "hero.floatNum": "₹18,00,000+",
     "hero.floatLabel": "Scholarships & aid disbursed so far",
 
     // Stats
@@ -331,7 +331,7 @@ window.S100_I18N = {
     "stats.beneficiariesLabel": "Student Beneficiaries",
     "stats.membersNum": "2,000+",
     "stats.membersLabel": "Contributing Members",
-    "stats.donatedNum": "₹ 18,00,000+",
+    "stats.donatedNum": "₹18,00,000+",
     "stats.donatedLabel": "Total Educational Aid Disbursed",
     "stats.pillarsNum": "50",
     "stats.pillarsLabel": "Pillars of Social 100",

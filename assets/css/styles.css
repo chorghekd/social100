@@ -753,16 +753,20 @@ ul, ol {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-md);
-  padding: 1.4rem 1.25rem;
+  padding: 1.4rem 1rem;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .stat-card__value {
-  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  font-size: clamp(1.45rem, 2.3vw, 2.05rem);
   font-weight: 800;
   color: var(--saffron-400);
   line-height: 1.15;
   margin-bottom: 0.35rem;
+  white-space: nowrap;
 }
 
 .stat-card__label {
