@@ -436,7 +436,7 @@ window.S100_I18N = {
     "schol.optNeed": "Economically Weaker / Needy Student",
     "schol.optOrphan": "Orphan Student",
     "schol.lblCourse": "Course Category",
-    "schol.optProf": "Professional Course (Engg, MBBS, MBA, etc.)",
+    "schol.optProf": "Professional Degree / Diploma",
     "schol.optTrad": "10th / 12th / BA / B.Sc. / B.Com",
     "schol.btnCheck": "Check Eligibility",
     "schol.weightTitle": "Selection Committee Evaluation Formula",

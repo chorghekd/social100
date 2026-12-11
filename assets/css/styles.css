@@ -687,7 +687,7 @@ ul, ol {
 .hero-collage {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: 175px 175px;
   gap: 1rem;
   position: relative;
 }
@@ -703,7 +703,7 @@ ul, ol {
 
 .hero-card-img--tall {
   grid-row: span 2;
-  min-height: 300px;
+  min-height: 0;
 }
 
 .hero-card-img img {
@@ -1098,6 +1098,10 @@ ul, ol {
   gap: 1rem;
   margin-block: 1.25rem;
   align-items: end;
+}
+
+.checker-grid select.form-control {
+  height: 48px;
 }
 
 .checker-result {
