@@ -638,8 +638,11 @@
     const form = document.getElementById("scholarship-application-form");
     const summaryCard = document.getElementById("apply-summary-card");
     const summaryRows = document.getElementById("apply-summary-rows");
+    const receiptBanner = document.getElementById("apply-receipt-banner");
     if (!form || !summaryCard || !summaryRows) return;
 
+    const MAX_BYTES = 2 * 1024 * 1024;
+    const ALLOWED_EXT = ["pdf", "jpg", "jpeg", "png"];
     const panes = Array.from(form.querySelectorAll("[data-step-pane]"));
     const indicators = Array.from(document.querySelectorAll("[data-step-indicator]"));
     const prevBtn = document.getElementById("wizard-prev-btn");
@@ -647,6 +650,7 @@
     const submitBtn = document.getElementById("wizard-submit-btn");
     const errBox = document.getElementById("wizard-error-msg");
     let step = 1;
+    let lastReceipt = null;
 
     function syncConditionals() {
       form.querySelectorAll("[data-cond-source]").forEach((box) => {
@@ -656,6 +660,48 @@
         box.classList.toggle("is-visible", Boolean(active));
       });
     }
+
+    function validateFileInput(input) {
+      const statusEl = form.querySelector(`[data-file-status="${input.id}"]`);
+      const file = input.files && input.files[0];
+      input.setCustomValidity("");
+      if (!file) {
+        if (statusEl) {
+          statusEl.className = "file-status";
+          statusEl.textContent = "";
+        }
+        return true;
+      }
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      if (!ALLOWED_EXT.includes(ext)) {
+        const msg = t("apply.errFileType");
+        input.setCustomValidity(msg);
+        if (statusEl) {
+          statusEl.className = "file-status file-status--err";
+          statusEl.textContent = msg;
+        }
+        return false;
+      }
+      if (file.size > MAX_BYTES) {
+        const msg = t("apply.errFileSize");
+        input.setCustomValidity(msg);
+        if (statusEl) {
+          statusEl.className = "file-status file-status--err";
+          statusEl.textContent = msg;
+        }
+        return false;
+      }
+      const sizeKb = Math.max(1, Math.round(file.size / 1024));
+      if (statusEl) {
+        statusEl.className = "file-status file-status--ok";
+        statusEl.textContent = `✓ ${file.name} (${sizeKb} KB)`;
+      }
+      return true;
+    }
+
+    form.querySelectorAll('input[type="file"]').forEach((input) => {
+      input.addEventListener("change", () => validateFileInput(input));
+    });
 
     const totalFeeEl = document.getElementById("a-total-fee");
     const paidFeeEl = document.getElementById("a-paid-fee");
@@ -695,10 +741,11 @@
       if (!pane) return true;
       const fields = Array.from(pane.querySelectorAll("input, select, textarea"));
       for (const field of fields) {
+        if (field.type === "file") validateFileInput(field);
         if (!field.checkValidity()) {
           field.reportValidity();
           if (errBox) {
-            errBox.textContent = t("apply.errRequired");
+            errBox.textContent = field.validationMessage || t("apply.errRequired");
             errBox.classList.add("is-visible");
           }
           return false;
@@ -707,15 +754,70 @@
       return true;
     }
 
+    function fileToPayload(input) {
+      return new Promise((resolve, reject) => {
+        const file = input.files && input.files[0];
+        if (!file) {
+          resolve(null);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
+          resolve({
+            field: input.name,
+            name: file.name,
+            mimeType: file.type || "application/octet-stream",
+            size: file.size,
+            base64
+          });
+        };
+        reader.onerror = () => reject(new Error("File read failed"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderReceipt(receipt) {
+      lastReceipt = receipt;
+      if (!receiptBanner) return;
+      const files = Array.isArray(receipt.files) ? receipt.files : [];
+      const filesListHtml = files.length
+        ? `<div style="margin-top:0.65rem;font-weight:700;">${t("apply.uploadedFilesLabel")}</div><ul class="receipt-files">${files.map((f) => `<li>${f}</li>`).join("")}</ul>`
+        : "";
+
+      if (receipt.verified) {
+        receiptBanner.className = "receipt-banner receipt-banner--verified";
+        receiptBanner.innerHTML = `
+          <h3 style="margin-bottom:0.35rem;color:inherit;">✓ ${t("apply.verifiedTitle")}</h3>
+          <p style="margin-bottom:0.5rem;">${t("apply.verifiedBody")}</p>
+          <div style="font-size:1.15rem;font-weight:800;">${t("apply.appIdLabel")}: ${receipt.applicationId}</div>
+          ${filesListHtml}
+        `;
+      } else {
+        receiptBanner.className = "receipt-banner receipt-banner--preview";
+        receiptBanner.innerHTML = `
+          <p style="margin-bottom:0;font-weight:600;">${t("apply.previewReceiptNotice")}</p>
+          ${filesListHtml}
+        `;
+      }
+    }
+
     function buildSummary() {
       const rows = [];
       form.querySelectorAll("input, select, textarea").forEach((el) => {
         if (el.type === "checkbox" || !el.name) return;
         const condBox = el.closest(".cond-field");
         if (condBox && !condBox.classList.contains("is-visible")) return;
-        const val = el.tagName === "SELECT" && el.selectedIndex >= 0
-          ? (el.value ? el.options[el.selectedIndex].textContent : "")
-          : el.value;
+        let val = "";
+        if (el.type === "file") {
+          const f = el.files && el.files[0];
+          val = f ? `${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)` : "";
+        } else if (el.tagName === "SELECT" && el.selectedIndex >= 0) {
+          val = el.value ? el.options[el.selectedIndex].textContent : "";
+        } else {
+          val = el.value;
+        }
         if (!val) return;
         const lbl = form.querySelector(`label[for="${el.id}"]`);
         rows.push({
@@ -738,9 +840,58 @@
         window.scrollTo({ top: document.getElementById("scholarship-wizard").offsetTop - 90, behavior: "smooth" });
       }
     });
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!validateCurrentStep()) return;
+
+      const fileInputs = Array.from(form.querySelectorAll('input[type="file"]'));
+      const selectedFileNames = fileInputs
+        .map((inp) => (inp.files && inp.files[0] ? inp.files[0].name : null))
+        .filter(Boolean);
+
+      const cfg = DATA.trackerConfig || {};
+      if (cfg.appsScriptUrl) {
+        submitBtn.disabled = true;
+        const prevText = submitBtn.textContent;
+        submitBtn.textContent = t("apply.submitting");
+        if (errBox) errBox.classList.remove("is-visible");
+        try {
+          const fields = {};
+          form.querySelectorAll("input, select, textarea").forEach((el) => {
+            if (!el.name || el.type === "file") return;
+            fields[el.name] = el.type === "checkbox" ? el.checked : el.value;
+          });
+          const files = (await Promise.all(fileInputs.map(fileToPayload))).filter(Boolean);
+          const res = await fetch(cfg.appsScriptUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ fields, files })
+          });
+          const data = await res.json();
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || "UPLOAD_FAILED");
+          }
+          renderReceipt({
+            verified: true,
+            applicationId: data.applicationId,
+            files: data.receivedFiles || selectedFileNames
+          });
+          buildSummary();
+          form.style.display = "none";
+          summaryCard.style.display = "block";
+        } catch (err) {
+          if (errBox) {
+            errBox.textContent = t("apply.submitFailed");
+            errBox.classList.add("is-visible");
+          }
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevText;
+        }
+        return;
+      }
+
+      renderReceipt({ verified: false, files: selectedFileNames });
       buildSummary();
       form.style.display = "none";
       summaryCard.style.display = "block";
@@ -757,7 +908,13 @@
     }
 
     document.addEventListener("s100:langchange", () => {
-      if (summaryCard.style.display === "block") buildSummary();
+      if (summaryCard.style.display === "block") {
+        if (lastReceipt) renderReceipt(lastReceipt);
+        buildSummary();
+      }
+      form.querySelectorAll('input[type="file"]').forEach((inp) => {
+        if (inp.files && inp.files[0]) validateFileInput(inp);
+      });
     });
 
     syncConditionals();
