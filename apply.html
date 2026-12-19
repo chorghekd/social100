@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>शिष्यवृत्ती अर्ज फॉर्म | Social 100 Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220">
+</head>
+<body data-page-title="apply.pageTitle">
+  <div id="site-announcement"></div>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="nav.home"></a> <span>/</span>
+          <a href="scholarships.html" data-i18n="nav.scholarships"></a> <span>/</span>
+          <span data-i18n="apply.breadcrumb"></span>
+        </div>
+        <h1 data-i18n="apply.heroTitle"></h1>
+        <p data-i18n="apply.heroSub"></p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <div class="notice-banner notice-banner--danger" style="margin-bottom:1.5rem;">
+          <h2 style="font-size:1.15rem;margin-bottom:0.35rem;" data-i18n="schol.rule2Title"></h2>
+          <p style="margin-bottom:0;font-size:0.93rem;" data-i18n="schol.rule2Text"></p>
+        </div>
+
+        <div class="wizard-card" id="scholarship-wizard">
+          <!-- 4-Step Wizard Indicator -->
+          <ol class="wizard-steps" aria-label="Application Steps">
+            <li class="wizard-step is-active" data-step-indicator="1">
+              <span class="wizard-step__num">1</span>
+              <span data-i18n="apply.step1"></span>
+            </li>
+            <li class="wizard-step" data-step-indicator="2">
+              <span class="wizard-step__num">2</span>
+              <span data-i18n="apply.step2"></span>
+            </li>
+            <li class="wizard-step" data-step-indicator="3">
+              <span class="wizard-step__num">3</span>
+              <span data-i18n="apply.step3"></span>
+            </li>
+            <li class="wizard-step" data-step-indicator="4">
+              <span class="wizard-step__num">4</span>
+              <span data-i18n="apply.step4"></span>
+            </li>
+          </ol>
+
+          <form id="scholarship-application-form" novalidate>
+            <!-- STEP 1: Student & Academic Details -->
+            <div class="wizard-pane is-active" data-step-pane="1">
+              <h2 class="wizard-pane__title" data-i18n="apply.secStudent"></h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="a-name" data-i18n="mem.fName"></label>
+                  <input class="form-control" id="a-name" name="fullName" type="text" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-dob" data-i18n="mem.fDob"></label>
+                  <input class="form-control" id="a-dob" name="dob" type="date" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-aadhar-area" data-i18n="apply.aadharArea"></label>
+                  <select class="form-control" id="a-aadhar-area" name="aadharArea" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="Pune Rural" data-i18n="apply.optPuneRural"></option>
+                    <option value="Pune Urban" data-i18n="apply.optPuneUrban"></option>
+                    <option value="Other Orphan" data-i18n="apply.optOtherOrphan"></option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-email" data-i18n="mem.fEmail"></label>
+                  <input class="form-control" id="a-email" name="email" type="email">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-student-phone" data-i18n="apply.studentPhone"></label>
+                  <input class="form-control" id="a-student-phone" name="studentPhone" type="tel" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-parent-phone" data-i18n="apply.parentPhone"></label>
+                  <input class="form-control" id="a-parent-phone" name="parentPhone" type="tel" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="a-pct10" data-i18n="apply.pct10"></label>
+                  <input class="form-control" id="a-pct10" name="pct10th" type="number" step="0.01" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-pct12" data-i18n="apply.pct12"></label>
+                  <input class="form-control" id="a-pct12" name="pct12th" type="number" step="0.01" min="0" max="100">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-stream12" data-i18n="apply.stream12"></label>
+                  <select class="form-control" id="a-stream12" name="stream12th">
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="Arts" data-i18n="apply.optArts"></option>
+                    <option value="Commerce" data-i18n="apply.optCommerce"></option>
+                    <option value="Science" data-i18n="apply.optScience"></option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-neet" data-i18n="apply.neetScore"></label>
+                  <input class="form-control" id="a-neet" name="neetScore" type="text">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-cet" data-i18n="apply.cetScore"></label>
+                  <input class="form-control" id="a-cet" name="cetScore" type="text">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-deg-stream" data-i18n="apply.degreeStream"></label>
+                  <input class="form-control" id="a-deg-stream" name="degreeStream" type="text">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-deg-pct" data-i18n="apply.pctDegree"></label>
+                  <input class="form-control" id="a-deg-pct" name="pctDegree" type="number" step="0.01" min="0" max="100">
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Course, Fee Waiver & Institute Details -->
+            <div class="wizard-pane" data-step-pane="2">
+              <h2 class="wizard-pane__title" data-i18n="apply.secCourseFee"></h2>
+              <div class="form-grid">
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="a-course" data-i18n="apply.selectedCourse"></label>
+                  <input class="form-control" id="a-course" name="selectedCourse" type="text" required>
+                </div>
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="a-institute" data-i18n="apply.instituteNameAddress"></label>
+                  <textarea class="form-control" id="a-institute" name="instituteNameAddress" style="min-height:84px;" required></textarea>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="a-waiver" data-i18n="apply.girlsFeeWaiver"></label>
+                  <select class="form-control" id="a-waiver" name="girlsFeeWaiver" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                    <option value="na" data-i18n="apply.optNA"></option>
+                  </select>
+                </div>
+
+                <div class="form-group form-group--full cond-field" data-cond-source="a-waiver" data-cond-value="no">
+                  <label class="form-label" for="a-waiver-no-reason" data-i18n="apply.waiverNoReason"></label>
+                  <input class="form-control" id="a-waiver-no-reason" name="waiverNoReason" type="text">
+                </div>
+
+                <div class="form-group cond-field" data-cond-source="a-waiver" data-cond-value="yes">
+                  <label class="form-label" for="a-waiver-amt" data-i18n="apply.waiverAmount"></label>
+                  <input class="form-control" id="a-waiver-amt" name="waiverAmount" type="number" min="0">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-waiver" data-cond-value="yes">
+                  <label class="form-label" for="a-waiver-bal" data-i18n="apply.waiverBalance"></label>
+                  <input class="form-control" id="a-waiver-bal" name="waiverBalance" type="text">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="a-total-fee" data-i18n="apply.totalCourseFee"></label>
+                  <input class="form-control" id="a-total-fee" name="totalCourseFee" type="number" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-govt-concession" data-i18n="apply.govtConcessions"></label>
+                  <input class="form-control" id="a-govt-concession" name="govtConcessions" type="text">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-paid-fee" data-i18n="apply.paidFee"></label>
+                  <input class="form-control" id="a-paid-fee" name="paidFee" type="number" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-pending-fee" data-i18n="apply.pendingFee"></label>
+                  <input class="form-control" id="a-pending-fee" name="pendingFee" type="number" min="0" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Family, Farming & Housing Details -->
+            <div class="wizard-pane" data-step-pane="3">
+              <h2 class="wizard-pane__title" data-i18n="apply.secFamily"></h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="a-fam-total" data-i18n="apply.familyTotal"></label>
+                  <input class="form-control" id="a-fam-total" name="familyTotal" type="number" min="1" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-fam-study" data-i18n="apply.familyStudying"></label>
+                  <input class="form-control" id="a-fam-study" name="familyStudying" type="number" min="1" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-fam-earn" data-i18n="apply.familyEarners"></label>
+                  <input class="form-control" id="a-fam-earn" name="familyEarners" type="number" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="a-mediclaim" data-i18n="apply.hasMediclaim"></label>
+                  <select class="form-control" id="a-mediclaim" name="hasMediclaim" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+
+                <!-- Family Business -->
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="a-fam-biz" data-i18n="apply.hasFamilyBusiness"></label>
+                  <select class="form-control" id="a-fam-biz" name="hasFamilyBusiness" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-fam-biz" data-cond-value="yes">
+                  <label class="form-label" for="a-biz-type" data-i18n="apply.businessType"></label>
+                  <input class="form-control" id="a-biz-type" name="businessType" type="text">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-fam-biz" data-cond-value="yes">
+                  <label class="form-label" for="a-biz-inc" data-i18n="apply.businessIncome"></label>
+                  <input class="form-control" id="a-biz-inc" name="businessIncome" type="number" min="0">
+                </div>
+
+                <!-- Farming -->
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="a-farm" data-i18n="apply.hasFarmland"></label>
+                  <select class="form-control" id="a-farm" name="hasFarmland" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-farm" data-cond-value="yes">
+                  <label class="form-label" for="a-farm-fulltime" data-i18n="apply.fullTimeFarmers"></label>
+                  <select class="form-control" id="a-farm-fulltime" name="fullTimeFarmers">
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-farm" data-cond-value="yes">
+                  <label class="form-label" for="a-farm-area" data-i18n="apply.farmArea"></label>
+                  <input class="form-control" id="a-farm-area" name="farmArea" type="text">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-farm" data-cond-value="yes">
+                  <label class="form-label" for="a-farm-type" data-i18n="apply.farmType"></label>
+                  <select class="form-control" id="a-farm-type" name="farmType">
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="Irrigated" data-i18n="apply.optIrrigated"></option>
+                    <option value="Rainfed" data-i18n="apply.optRainfed"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-farm" data-cond-value="yes">
+                  <label class="form-label" for="a-farm-inc" data-i18n="apply.farmIncome"></label>
+                  <input class="form-control" id="a-farm-inc" name="farmIncome" type="number" min="0">
+                </div>
+
+                <!-- Vehicle & Housing -->
+                <div class="form-group">
+                  <label class="form-label" for="a-car" data-i18n="apply.hasFourWheeler"></label>
+                  <select class="form-control" id="a-car" name="hasFourWheeler" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-car" data-cond-value="yes">
+                  <label class="form-label" for="a-car-use" data-i18n="apply.fourWheelerUse"></label>
+                  <input class="form-control" id="a-car-use" name="fourWheelerUse" type="text">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="a-urban-house" data-i18n="apply.hasUrbanHouse"></label>
+                  <select class="form-control" id="a-urban-house" name="hasUrbanHouse" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-urban-house" data-cond-value="yes">
+                  <label class="form-label" for="a-urban-type" data-i18n="apply.urbanHouseType"></label>
+                  <select class="form-control" id="a-urban-type" name="urbanHouseType">
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="Slum" data-i18n="apply.optSlum"></option>
+                    <option value="Chawl" data-i18n="apply.optChawl"></option>
+                    <option value="Flat" data-i18n="apply.optFlat"></option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="a-village-house" data-i18n="apply.hasVillageHouse"></label>
+                  <select class="form-control" id="a-village-house" name="hasVillageHouse" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-village-house" data-cond-value="yes">
+                  <label class="form-label" for="a-village-type" data-i18n="apply.villageHouseType"></label>
+                  <select class="form-control" id="a-village-type" name="villageHouseType">
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="RCC" data-i18n="apply.optRCC"></option>
+                    <option value="Mud" data-i18n="apply.optMud"></option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Parents, Other Scholarships & Declaration -->
+            <div class="wizard-pane" data-step-pane="4">
+              <h2 class="wizard-pane__title" data-i18n="apply.secFather"></h2>
+              <div class="form-grid" style="margin-bottom:2rem;">
+                <div class="form-group">
+                  <label class="form-label" for="a-f-alive" data-i18n="apply.fatherAlive"></label>
+                  <select class="form-control" id="a-f-alive" name="fatherAlive" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-f-alive" data-cond-value="yes">
+                  <label class="form-label" for="a-f-edu" data-i18n="apply.fatherEducation"></label>
+                  <input class="form-control" id="a-f-edu" name="fatherEducation" type="text">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-f-alive" data-cond-value="yes">
+                  <label class="form-label" for="a-f-job" data-i18n="apply.fatherEmployed"></label>
+                  <select class="form-control" id="a-f-job" name="fatherEmployed">
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-f-job" data-cond-value="yes">
+                  <label class="form-label" for="a-f-jobtype" data-i18n="apply.jobType"></label>
+                  <select class="form-control" id="a-f-jobtype" name="fatherJobType">
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="Private" data-i18n="apply.optPrivate"></option>
+                    <option value="Government" data-i18n="apply.optGovt"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-f-job" data-cond-value="yes">
+                  <label class="form-label" for="a-f-desig" data-i18n="apply.designation"></label>
+                  <input class="form-control" id="a-f-desig" name="fatherDesignation" type="text">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-f-alive" data-cond-value="yes">
+                  <label class="form-label" for="a-f-biz" data-i18n="apply.parentBusiness"></label>
+                  <input class="form-control" id="a-f-biz" name="fatherBusiness" type="text">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-f-alive" data-cond-value="yes">
+                  <label class="form-label" for="a-f-inc" data-i18n="apply.monthlyIncome"></label>
+                  <input class="form-control" id="a-f-inc" name="fatherIncome" type="number" min="0">
+                </div>
+              </div>
+
+              <h2 class="wizard-pane__title" data-i18n="apply.secMother"></h2>
+              <div class="form-grid" style="margin-bottom:2rem;">
+                <div class="form-group">
+                  <label class="form-label" for="a-m-alive" data-i18n="apply.motherAlive"></label>
+                  <select class="form-control" id="a-m-alive" name="motherAlive" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-m-alive" data-cond-value="yes">
+                  <label class="form-label" for="a-m-edu" data-i18n="apply.motherEducation"></label>
+                  <input class="form-control" id="a-m-edu" name="motherEducation" type="text">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-m-alive" data-cond-value="yes">
+                  <label class="form-label" for="a-m-job" data-i18n="apply.motherEmployed"></label>
+                  <select class="form-control" id="a-m-job" name="motherEmployed">
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-m-job" data-cond-value="yes">
+                  <label class="form-label" for="a-m-jobtype" data-i18n="apply.jobType"></label>
+                  <select class="form-control" id="a-m-jobtype" name="motherJobType">
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="Private" data-i18n="apply.optPrivate"></option>
+                    <option value="Government" data-i18n="apply.optGovt"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-m-job" data-cond-value="yes">
+                  <label class="form-label" for="a-m-desig" data-i18n="apply.designation"></label>
+                  <input class="form-control" id="a-m-desig" name="motherDesignation" type="text">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-m-alive" data-cond-value="yes">
+                  <label class="form-label" for="a-m-biz" data-i18n="apply.parentBusiness"></label>
+                  <input class="form-control" id="a-m-biz" name="motherBusiness" type="text">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-m-alive" data-cond-value="yes">
+                  <label class="form-label" for="a-m-inc" data-i18n="apply.monthlyIncome"></label>
+                  <input class="form-control" id="a-m-inc" name="motherIncome" type="number" min="0">
+                </div>
+              </div>
+
+              <h2 class="wizard-pane__title" data-i18n="apply.secOther"></h2>
+              <div class="form-grid">
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="a-other-schol" data-i18n="apply.hasOtherScholarship"></label>
+                  <select class="form-control" id="a-other-schol" name="hasOtherScholarship" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-other-schol" data-cond-value="yes">
+                  <label class="form-label" for="a-other-amt" data-i18n="apply.otherScholAmount"></label>
+                  <input class="form-control" id="a-other-amt" name="otherScholarshipAmt" type="number" min="0">
+                </div>
+                <div class="form-group cond-field" data-cond-source="a-other-schol" data-cond-value="yes">
+                  <label class="form-label" for="a-other-org" data-i18n="apply.otherScholOrg"></label>
+                  <input class="form-control" id="a-other-org" name="otherScholarshipOrg" type="text">
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="a-join-after" data-i18n="apply.joinAfterStudy"></label>
+                  <select class="form-control" id="a-join-after" name="joinAfterStudy" required>
+                    <option value="" data-i18n="apply.optSelect"></option>
+                    <option value="yes" data-i18n="apply.optYes"></option>
+                    <option value="no" data-i18n="apply.optNo"></option>
+                  </select>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-check" for="a-declare">
+                    <input id="a-declare" type="checkbox" name="declaration" required>
+                    <span data-i18n="apply.declareAgree"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div id="wizard-error-msg" class="form-feedback" style="background:var(--danger-bg);color:var(--danger-text);border-color:#fca5a5;" role="alert"></div>
+
+            <!-- Wizard Navigation Controls -->
+            <div class="wizard-actions">
+              <button type="button" class="btn btn--outline" id="wizard-prev-btn" style="visibility:hidden;" data-i18n="apply.btnPrev"></button>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn--secondary" id="wizard-next-btn" data-i18n="apply.btnNext"></button>
+                <button type="submit" class="btn btn--primary" id="wizard-submit-btn" style="display:none;" data-i18n="apply.btnSubmit"></button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Printable Summary View -->
+          <div id="apply-summary-card" class="apply-summary" style="display:none;">
+            <div class="notice-banner" style="margin-bottom:1.5rem;" data-i18n="apply.submitNotice"></div>
+            <h2 data-i18n="apply.summaryTitle"></h2>
+            <div id="apply-summary-rows" class="summary-grid"></div>
+            <div class="no-print" style="margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn--primary" id="apply-print-btn" data-i18n="apply.btnPrint"></button>
+              <button type="button" class="btn btn--outline" id="apply-edit-btn" data-i18n="apply.btnEdit"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/i18n.js?v=20261220"></script>
+  <script src="assets/js/main.js?v=20261220"></script>
+</body>
+</html>

@@ -634,6 +634,136 @@
     });
   }
 
+  function initScholarshipForm() {
+    const form = document.getElementById("scholarship-application-form");
+    const summaryCard = document.getElementById("apply-summary-card");
+    const summaryRows = document.getElementById("apply-summary-rows");
+    if (!form || !summaryCard || !summaryRows) return;
+
+    const panes = Array.from(form.querySelectorAll("[data-step-pane]"));
+    const indicators = Array.from(document.querySelectorAll("[data-step-indicator]"));
+    const prevBtn = document.getElementById("wizard-prev-btn");
+    const nextBtn = document.getElementById("wizard-next-btn");
+    const submitBtn = document.getElementById("wizard-submit-btn");
+    const errBox = document.getElementById("wizard-error-msg");
+    let step = 1;
+
+    function syncConditionals() {
+      form.querySelectorAll("[data-cond-source]").forEach((box) => {
+        const src = document.getElementById(box.getAttribute("data-cond-source"));
+        const want = box.getAttribute("data-cond-value");
+        const active = src && src.value === want;
+        box.classList.toggle("is-visible", Boolean(active));
+      });
+    }
+
+    const totalFeeEl = document.getElementById("a-total-fee");
+    const paidFeeEl = document.getElementById("a-paid-fee");
+    const pendingFeeEl = document.getElementById("a-pending-fee");
+    let pendingTouched = false;
+    if (pendingFeeEl) {
+      pendingFeeEl.addEventListener("input", () => { pendingTouched = true; });
+    }
+    [totalFeeEl, paidFeeEl].forEach((el) => {
+      if (!el || !pendingFeeEl) return;
+      el.addEventListener("input", () => {
+        if (pendingTouched) return;
+        const tot = parseFloat(totalFeeEl.value || "0");
+        const paid = parseFloat(paidFeeEl.value || "0");
+        if (!Number.isNaN(tot) && !Number.isNaN(paid) && tot >= paid) {
+          pendingFeeEl.value = String(tot - paid);
+        }
+      });
+    });
+
+    function showStep(n) {
+      step = n;
+      panes.forEach((p) => p.classList.toggle("is-active", Number(p.getAttribute("data-step-pane")) === step));
+      indicators.forEach((ind) => {
+        const idx = Number(ind.getAttribute("data-step-indicator"));
+        ind.classList.toggle("is-active", idx === step);
+        ind.classList.toggle("is-done", idx < step);
+      });
+      prevBtn.style.visibility = step === 1 ? "hidden" : "visible";
+      nextBtn.style.display = step === panes.length ? "none" : "inline-flex";
+      submitBtn.style.display = step === panes.length ? "inline-flex" : "none";
+      if (errBox) errBox.classList.remove("is-visible");
+    }
+
+    function validateCurrentStep() {
+      const pane = panes.find((p) => Number(p.getAttribute("data-step-pane")) === step);
+      if (!pane) return true;
+      const fields = Array.from(pane.querySelectorAll("input, select, textarea"));
+      for (const field of fields) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          if (errBox) {
+            errBox.textContent = t("apply.errRequired");
+            errBox.classList.add("is-visible");
+          }
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function buildSummary() {
+      const rows = [];
+      form.querySelectorAll("input, select, textarea").forEach((el) => {
+        if (el.type === "checkbox" || !el.name) return;
+        const condBox = el.closest(".cond-field");
+        if (condBox && !condBox.classList.contains("is-visible")) return;
+        const val = el.tagName === "SELECT" && el.selectedIndex >= 0
+          ? (el.value ? el.options[el.selectedIndex].textContent : "")
+          : el.value;
+        if (!val) return;
+        const lbl = form.querySelector(`label[for="${el.id}"]`);
+        rows.push({
+          label: lbl ? lbl.textContent : el.name,
+          value: val
+        });
+      });
+      summaryRows.innerHTML = rows
+        .map((r) => `<div class="summary-item"><span class="summary-item__label">${r.label}</span><strong>${r.value}</strong></div>`)
+        .join("");
+    }
+
+    form.addEventListener("change", syncConditionals);
+    prevBtn.addEventListener("click", () => {
+      if (step > 1) showStep(step - 1);
+    });
+    nextBtn.addEventListener("click", () => {
+      if (validateCurrentStep() && step < panes.length) {
+        showStep(step + 1);
+        window.scrollTo({ top: document.getElementById("scholarship-wizard").offsetTop - 90, behavior: "smooth" });
+      }
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!validateCurrentStep()) return;
+      buildSummary();
+      form.style.display = "none";
+      summaryCard.style.display = "block";
+    });
+
+    const printBtn = document.getElementById("apply-print-btn");
+    const editBtn = document.getElementById("apply-edit-btn");
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
+    if (editBtn) {
+      editBtn.addEventListener("click", () => {
+        summaryCard.style.display = "none";
+        form.style.display = "block";
+      });
+    }
+
+    document.addEventListener("s100:langchange", () => {
+      if (summaryCard.style.display === "block") buildSummary();
+    });
+
+    syncConditionals();
+    showStep(1);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initImageFallbacks();
     renderHeaderAndFooter();
@@ -645,6 +775,7 @@
     initVaultAndTracker();
     initGallery();
     initForms();
+    initScholarshipForm();
     applyTranslations();
     document.addEventListener("s100:langchange", renderTestimonials);
   });

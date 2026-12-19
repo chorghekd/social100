@@ -1763,6 +1763,143 @@ textarea.form-control {
   gap: 0.55rem;
 }
 
+/* Scholarship Multi-Step Wizard */
+.wizard-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.wizard-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.wizard-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-soft);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.wizard-step__num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-warm);
+  color: var(--text-main);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.wizard-step.is-active {
+  border-color: var(--saffron-500);
+  background: var(--saffron-100);
+  color: var(--indigo-950);
+}
+
+.wizard-step.is-active .wizard-step__num {
+  background: var(--saffron-500);
+  color: #ffffff;
+}
+
+.wizard-step.is-done {
+  border-color: #86efac;
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.wizard-step.is-done .wizard-step__num {
+  background: var(--success-text);
+  color: #ffffff;
+}
+
+.wizard-pane {
+  display: none;
+}
+
+.wizard-pane.is-active {
+  display: block;
+  animation: fadeSlide 0.25s ease;
+}
+
+.wizard-pane__title {
+  font-size: 1.35rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.cond-field {
+  display: none;
+}
+
+.cond-field.is-visible {
+  display: flex;
+}
+
+.wizard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 1.5rem;
+}
+
+.summary-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--border-soft);
+  font-size: 0.9rem;
+}
+
+.summary-item__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: block;
+}
+
+@media print {
+  .announcement-bar,
+  .site-header,
+  .page-hero,
+  .notice-banner--danger,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .wizard-card {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1140px) {
   .main-nav {
@@ -1854,8 +1991,13 @@ textarea.form-control {
   .cta-banner {
     padding: 2rem 1.4rem;
   }
-  .stepper {
+  .stepper,
+  .wizard-steps,
+  .summary-grid {
     grid-template-columns: 1fr;
+  }
+  .wizard-card {
+    padding: 1.25rem;
   }
   .step-item {
     display: flex;
